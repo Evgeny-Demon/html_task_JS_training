@@ -1,0 +1,796 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Тёмный зимний фон */
+body {
+    background: linear-gradient(135deg, #0a0f1a, #0d1525, #121a30);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Courier New', monospace;
+}
+
+/* Морозный градиент на фоне */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 200, 255, 0.05) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.05) 0%, transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(100, 200, 255, 0.03) 0%, transparent 40%);
+    z-index: -2;
+}
+
+/*АНИМАЦИЯ СНЕГА */
+
+/* Контейнер для снега */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Снежинки - крошечные */
+.snowflake-tiny {
+    position: absolute;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.4) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: snow-fall-tiny linear infinite;
+    box-shadow: 
+        0 0 5px rgba(255, 255, 255, 0.3),
+        0 0 10px rgba(0, 200, 255, 0.1);
+    z-index: 1;
+}
+
+/* Снежинки - маленькие */
+.snowflake-small {
+    position: absolute;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.3) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: snow-fall-small linear infinite;
+    box-shadow: 
+        0 0 8px rgba(255, 255, 255, 0.3),
+        0 0 15px rgba(0, 255, 255, 0.2);
+    z-index: 1;
+}
+
+/* Снежинки - средние */
+.snowflake-medium {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 255, 0.4) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: snow-fall-medium linear infinite;
+    box-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.4),
+        0 0 20px rgba(0, 255, 255, 0.3);
+    z-index: 1;
+}
+
+/* Снежинки - большие */
+.snowflake-large {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.7) 0%,
+        rgba(255, 255, 255, 0.3) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: snow-fall-large linear infinite;
+    box-shadow: 
+        0 0 15px rgba(255, 255, 255, 0.5),
+        0 0 30px rgba(0, 255, 255, 0.4);
+    z-index: 1;
+}
+
+/* Снежинки - огромные (хлопья) */
+.snowflake-huge {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.6) 0%,
+        rgba(255, 255, 255, 0.2) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    pointer-events: none;
+    animation: snow-fall-huge linear infinite;
+    box-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 40px rgba(0, 255, 255, 0.5);
+    z-index: 1;
+}
+
+/* Анимации падения снежинок */
+@keyframes snow-fall-tiny {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(30vw * var(--drift))) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+@keyframes snow-fall-small {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(50vw * var(--drift))) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+@keyframes snow-fall-medium {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(80vw * var(--drift))) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+@keyframes snow-fall-large {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(100vw * var(--drift))) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+@keyframes snow-fall-huge {
+    0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(calc(120vw * var(--drift))) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+/* Снежный покров на земле */
+.snow-ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.15) 30%,
+        rgba(255, 255, 255, 0.08) 60%,
+        transparent 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+    backdrop-filter: blur(3px);
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Снежные заносы */
+.snow-drift {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    background: 
+        radial-gradient(circle at 20% 100%, rgba(255, 255, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Иней на экране */
+.frost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0px, transparent 2px),
+        radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.03) 0px, transparent 2px),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.03) 0px, transparent 2px),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.03) 0px, transparent 2px),
+        radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.03) 0px, transparent 2px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px, 10px 30px, 30px 10px, 15px 25px;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.4;
+    animation: frost-shift 20s linear infinite;
+}
+
+@keyframes frost-shift {
+    0% { background-position: 0 0, 20px 20px, 10px 30px, 30px 10px, 15px 25px; }
+    100% { background-position: 0 40px, 20px 60px, 10px 70px, 30px 50px, 15px 65px; }
+}
+
+/* Мерцающие звёзды */
+.twinkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Ледяные кристаллы */
+.ice-crystal {
+    position: absolute;
+    width: 3px;
+    height: 15px;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0.3),
+        rgba(255, 255, 255, 0.1)
+    );
+    border-radius: 2px;
+    animation: ice-fall 2s ease-in-out infinite;
+    z-index: 1;
+    opacity: 0.6;
+    transform-origin: top;
+}
+
+@keyframes ice-fall {
+    0%, 100% { 
+        transform: translateY(-20px) rotate(-10deg) scaleY(0.5);
+        opacity: 0;
+    }
+    20% { opacity: 0.6; }
+    80% { opacity: 0.6; }
+    50% { 
+        transform: translateY(50px) rotate(10deg) scaleY(1);
+    }
+}
+
+/* Пар от холода */
+.cold-breath {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.05) 70%,
+        transparent 100%
+    );
+    border-radius: 50%;
+    animation: breath-rise 3s ease-out infinite;
+    z-index: 1;
+    opacity: 0.3;
+}
+
+@keyframes breath-rise {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.3;
+    }
+    80% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(calc(100vh - 200px)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/*заголовок*/
+
+h1 {
+    position: absolute;
+    top: 30px;
+    color: #00ffff;
+    text-align: center;
+    font-size: 32px;
+    text-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.7),
+        0 0 20px rgba(0, 255, 255, 0.5),
+        0 0 30px rgba(0, 200, 255, 0.3),
+        0 0 10px rgba(255, 255, 255, 0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    z-index: 10;
+    animation: title-pulse 3s ease-in-out infinite;
+    text-stroke: 1px rgba(0, 200, 255, 0.5);
+    -webkit-text-stroke: 1px rgba(0, 200, 255, 0.5);
+}
+
+@keyframes title-pulse {
+    0%, 100% {
+        text-shadow: 
+            0 0 10px rgba(0, 255, 255, 0.7),
+            0 0 20px rgba(0, 255, 255, 0.5),
+            0 0 30px rgba(0, 200, 255, 0.3),
+            0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        text-shadow: 
+            0 0 15px rgba(0, 255, 255, 0.9),
+            0 0 30px rgba(0, 255, 255, 0.7),
+            0 0 45px rgba(0, 200, 255, 0.5),
+            0 0 15px rgba(255, 255, 255, 0.7);
+    }
+}
+
+/* Подзаголовок */
+h2 {
+    position: absolute;
+    top: 75px;
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 5px rgba(0, 200, 255, 0.5);
+    letter-spacing: 2px;
+    z-index: 10;
+    opacity: 0.8;
+}
+
+/*КОРПУС СВЕТОФОРА*/
+
+#trafficLightContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(145deg, #0a101a, #0d1525, #080f15);
+    padding: 70px 50px;
+    border-radius: 20px;
+    position: relative;
+    border: 4px solid transparent;
+    box-shadow: 
+        0 15px 50px rgba(0, 0, 0, 0.9),
+        inset 0 0 30px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(0, 200, 255, 0.2);
+    
+    /* Ледяная рамка */
+    background-clip: padding-box, border-box;
+    background-origin: padding-box, border-box;
+    background-image: 
+        linear-gradient(145deg, #0a101a, #0d1525, #080f15),
+        linear-gradient(45deg, #00ffff, #00ccff, #0099ff, #00ccff, #00ffff);
+    z-index: 5;
+}
+
+/* Иней на корпусе */
+#trafficLightContainer::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0px, transparent 3px),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.1) 0px, transparent 3px),
+        radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.1) 0px, transparent 3px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px, 5px 15px;
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: frost-shift 15s linear infinite;
+}
+
+/* Название */
+#trafficLightContainer::after {
+    content: 'FROZEN SIGNAL';
+    position: absolute;
+    top: -50px;
+    font-size: 16px;
+    color: #00ffff;
+    text-shadow: 
+        0 0 8px #00ffff,
+        0 0 16px #00ffff,
+        0 0 5px rgba(255, 255, 255, 0.5);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* Ледяная кайма вокруг корпуса */
+.ice-border {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    z-index: -1;
+    animation: ice-glow 4s ease-in-out infinite;
+}
+
+@keyframes ice-glow {
+    0%, 100% { border-color: rgba(255, 255, 255, 0.1); }
+    50% { border-color: rgba(255, 255, 255, 0.3); }
+}
+
+/*ЛАМПЫ СВЕТОФОРА*/
+
+/* Общие стили для всех ламп */
+#trafficLight,
+#trafficLight2,
+#trafficLight3 {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #151a25 0%,
+        #0a0f15 50%,
+        #05080a 100%
+    );
+    position: relative;
+    cursor: pointer;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.8),
+        inset 0 0 25px rgba(0, 0, 0, 0.9),
+        0 0 15px rgba(0, 200, 255, 0.1);
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    overflow: hidden;
+}
+
+/* Иней внутри ламп */
+#trafficLight::before,
+#trafficLight2::before,
+#trafficLight3::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0px, transparent 2px),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.05) 0px, transparent 2px),
+        radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.05) 0px, transparent 2px);
+    background-size: 15px 15px;
+    background-position: 0 0, 7px 7px, 3px 11px;
+    opacity: 0.6;
+    z-index: 1;
+    animation: frost-shift 10s linear infinite;
+}
+
+/* Блики на лампах */
+#trafficLight::after,
+#trafficLight2::after,
+#trafficLight3::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 45%;
+    height: 35%;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    transform: rotate(45deg);
+    z-index: 2;
+}
+
+/* Ледяная кромка на лампах */
+#trafficLight::nth-child(1),
+#trafficLight2::nth-child(1),
+#trafficLight3::nth-child(1) {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* ЦВЕТНЫЕ СОСТОЯНИЯ ЛАМП */
+
+/* ЗЕЛЁНЫЙ - ледяной неоновый */
+#trafficLight[style*="green"] {
+    background: radial-gradient(
+        circle,
+        #00ffcc 0%,
+        #00ccaa 30%,
+        #008877 60%,
+        #004433 100%
+    );
+    box-shadow: 
+        0 0 35px rgba(0, 255, 204, 0.7),
+        0 0 70px rgba(0, 255, 204, 0.5),
+        0 0 100px rgba(0, 200, 150, 0.3),
+        inset 0 0 35px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(0, 200, 255, 0.2);
+    animation: neon-pulse-ice-green 1.5s ease-in-out infinite alternate;
+}
+
+/* ЖЁЛТЫЙ - голубой ледяной */
+#trafficLight2[style*="yellow"] {
+    background: radial-gradient(
+        circle,
+        #00eeff 0%,
+        #00bbcc 30%,
+        #008899 60%,
+        #004455 100%
+    );
+    box-shadow: 
+        0 0 35px rgba(0, 238, 255, 0.7),
+        0 0 70px rgba(0, 200, 255, 0.5),
+        0 0 100px rgba(0, 150, 200, 0.3),
+        inset 0 0 35px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(0, 200, 255, 0.3);
+    animation: neon-pulse-ice-blue 1.5s ease-in-out infinite alternate;
+}
+
+/* КРАСНЫЙ - синий ледяной */
+#trafficLight3[style*="red"] {
+    background: radial-gradient(
+        circle,
+        #00aaff 0%,
+        #0077cc 30%,
+        #005599 60%,
+        #002244 100%
+    );
+    box-shadow: 
+        0 0 35px rgba(0, 170, 255, 0.7),
+        0 0 70px rgba(0, 120, 200, 0.5),
+        0 0 100px rgba(0, 80, 150, 0.3),
+        inset 0 0 35px rgba(255, 255, 255, 0.3),
+        0 0 20px rgba(0, 200, 255, 0.4);
+    animation: neon-pulse-ice-cyan 1.5s ease-in-out infinite alternate;
+}
+
+/* АНИМАЦИИ ЛЬДА */
+
+@keyframes neon-pulse-ice-green {
+    0%, 100% {
+        box-shadow: 
+            0 0 35px rgba(0, 255, 204, 0.7),
+            0 0 70px rgba(0, 255, 204, 0.5),
+            0 0 100px rgba(0, 200, 150, 0.3),
+            inset 0 0 35px rgba(255, 255, 255, 0.3),
+            0 0 20px rgba(0, 200, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 0 50px rgba(0, 255, 204, 0.9),
+            0 0 85px rgba(0, 255, 204, 0.7),
+            0 0 120px rgba(0, 200, 150, 0.5),
+            inset 0 0 45px rgba(255, 255, 255, 0.5),
+            0 0 30px rgba(0, 200, 255, 0.4);
+    }
+}
+
+@keyframes neon-pulse-ice-blue {
+    0%, 100% {
+        box-shadow: 
+            0 0 35px rgba(0, 238, 255, 0.7),
+            0 0 70px rgba(0, 200, 255, 0.5),
+            0 0 100px rgba(0, 150, 200, 0.3),
+            inset 0 0 35px rgba(255, 255, 255, 0.3),
+            0 0 20px rgba(0, 200, 255, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 0 50px rgba(0, 238, 255, 0.9),
+            0 0 85px rgba(0, 200, 255, 0.7),
+            0 0 120px rgba(0, 150, 200, 0.5),
+            inset 0 0 45px rgba(255, 255, 255, 0.5),
+            0 0 30px rgba(0, 200, 255, 0.5);
+    }
+}
+
+@keyframes neon-pulse-ice-cyan {
+    0%, 100% {
+        box-shadow: 
+            0 0 35px rgba(0, 170, 255, 0.7),
+            0 0 70px rgba(0, 120, 200, 0.5),
+            0 0 100px rgba(0, 80, 150, 0.3),
+            inset 0 0 35px rgba(255, 255, 255, 0.3),
+            0 0 20px rgba(0, 200, 255, 0.4);
+    }
+    50% {
+        box-shadow: 
+            0 0 50px rgba(0, 170, 255, 0.9),
+            0 0 85px rgba(0, 120, 200, 0.7),
+            0 0 120px rgba(0, 80, 150, 0.5),
+            inset 0 0 45px rgba(255, 255, 255, 0.5),
+            0 0 30px rgba(0, 200, 255, 0.6);
+    }
+}
+
+/* СКАНИРУЮЩАЯ ЛИНИЯ */
+
+#scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+    animation: scanline-move 3s linear infinite;
+    z-index: 100;
+    pointer-events: none;
+}
+
+
+@keyframes scanline-move {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+/* СТАТИЧЕСКИЙ ШУМ */
+
+.static {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 1px,
+            rgba(0, 0, 0, 0.02) 1px,
+            rgba(0, 0, 0, 0.02) 2px
+        );
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 1;
+    animation: static-noise 0.5s steps(1) infinite;
+}
+
+@keyframes static-noise {
+    0%, 100% { opacity: 0.05; }
+    50% { opacity: 0.07; }
+}
+
+/* ДОБАВЛЮ АДАПТИВНОСТЬ */
+
+@media (max-width: 600px) {
+    #trafficLightContainer {
+        padding: 50px 30px;
+    }
+    
+    #trafficLight,
+    #trafficLight2,
+    #trafficLight3 {
+        width: 100px;
+        height: 100px;
+    }
+    
+    h1 {
+        font-size: 24px;
+        top: 20px;
+    }
+    
+    h2 {
+        top: 55px;
+        font-size: 12px;
+    }
+}
+
+
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 25px;
+    background: rgba(26, 26, 46, 0.8);
+    color: #ffcc00;
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    border: 2px solid #ffcc00;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.back-btn:hover {
+    background: rgba(22, 36, 71, 0.9);
+    box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+    transform: scale(1.05);
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+}
